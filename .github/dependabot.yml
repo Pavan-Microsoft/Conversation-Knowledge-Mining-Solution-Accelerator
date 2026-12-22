@@ -21,6 +21,7 @@ updates:
     open-pull-requests-limit: 0
     registries:
       - microsoft-pypi
+    insecure-external-code-execution: "allow"
     groups:
       backend-security:
         applies-to: security-updates
@@ -34,6 +35,7 @@ updates:
     open-pull-requests-limit: 0
     registries:
       - microsoft-pypi
+    insecure-external-code-execution: "allow"
     groups:
       post-provision-security:
         applies-to: security-updates
@@ -47,6 +49,7 @@ updates:
     open-pull-requests-limit: 0
     registries:
       - microsoft-pypi
+    insecure-external-code-execution: "allow"
     groups:
       vscode-web-security:
         applies-to: security-updates
@@ -92,6 +95,7 @@ updates:
     open-pull-requests-limit: 10
     registries:
       - microsoft-pypi
+    insecure-external-code-execution: "allow"
     groups:
       backend-deps:
         applies-to: version-updates
@@ -109,6 +113,7 @@ updates:
     open-pull-requests-limit: 10
     registries:
       - microsoft-pypi
+    insecure-external-code-execution: "allow"
     groups:
       post-provision-deps:
         applies-to: version-updates
@@ -126,6 +131,7 @@ updates:
     open-pull-requests-limit: 10
     registries:
       - microsoft-pypi
+    insecure-external-code-execution: "allow"
     groups:
       vscode-web-deps:
         applies-to: version-updates
