@@ -135,11 +135,22 @@ jobs:
             fi
 
             echo "Enabling auto-merge for Dependabot PR #$number at $head_sha."
-            gh pr merge "$number" \
-              --repo "$GH_REPO" \
-              --auto \
-              --merge \
-              --match-head-commit "$head_sha"
+            for attempt in 1 2 3; do
+              if output=$(gh pr merge "$number" \
+                --repo "$GH_REPO" \
+                --auto \
+                --merge \
+                --match-head-commit "$head_sha" 2>&1); then
+                [[ -z "$output" ]] || printf '%s\n' "$output"
+                break
+              fi
+              printf '%s\n' "$output" >&2
+              if [[ "$output" != *"Pull request is in clean status"* || "$attempt" == 3 ]]; then
+                exit 1
+              fi
+              echo "PR #$number became clean; retrying after GitHub updates mergeability."
+              sleep 5
+            done
           done <<< "$eligible_pulls"
 
           if [[ "$failures" != "0" ]]; then
