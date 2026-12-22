@@ -6,9 +6,11 @@ registries:
   microsoft-pypi:
     type: "python-index"
     url: "https://packagefeedproxy.microsoft.io/pypi/simple/"
+    token: "${{ secrets.PACKAGE_FEED_PLACEHOLDER }}"
   microsoft-npm:
     type: "npm-registry"
     url: "https://packagefeedproxy.microsoft.io/npm/"
+    token: "${{ secrets.PACKAGE_FEED_PLACEHOLDER }}"
 
 updates:
   # Security updates target the default branch and remain separate from version updates.
