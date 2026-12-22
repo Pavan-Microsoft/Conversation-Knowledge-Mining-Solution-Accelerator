@@ -1,6 +1,69 @@
 version: 2
 
+# Declaring a registry lets Dependabot's proxy reach its host.
+# GitHub requires token values to be stored as Dependabot secrets.
+registries:
+  microsoft-pypi:
+    type: "python-index"
+    url: "https://packagefeedproxy.microsoft.io/pypi/simple/"
+  microsoft-npm:
+    type: "npm-registry"
+    url: "https://packagefeedproxy.microsoft.io/npm/"
+
 updates:
+  # Security updates target the default branch and remain separate from version updates.
+  - package-ecosystem: "pip"
+    directory: "/src/api"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 0
+    registries:
+      - microsoft-pypi
+    groups:
+      backend-security:
+        applies-to: security-updates
+        patterns:
+          - "*"
+
+  - package-ecosystem: "pip"
+    directory: "/infra/scripts/post-provision"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 0
+    registries:
+      - microsoft-pypi
+    groups:
+      post-provision-security:
+        applies-to: security-updates
+        patterns:
+          - "*"
+
+  - package-ecosystem: "pip"
+    directory: "/infra/vscode_web"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 0
+    registries:
+      - microsoft-pypi
+    groups:
+      vscode-web-security:
+        applies-to: security-updates
+        patterns:
+          - "*"
+
+  - package-ecosystem: "npm"
+    directory: "/src/app"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 0
+    registries:
+      - microsoft-npm
+    groups:
+      frontend-security:
+        applies-to: security-updates
+        patterns:
+          - "*"
+
   # GitHub Actions - grouped
   - package-ecosystem: "github-actions"
     directory: "/"
@@ -12,6 +75,7 @@ updates:
     open-pull-requests-limit: 10
     groups:
       github-actions:
+        applies-to: version-updates
         patterns:
           - "*"
 
@@ -24,28 +88,17 @@ updates:
     commit-message:
       prefix: "build"
     open-pull-requests-limit: 10
+    registries:
+      - microsoft-pypi
     groups:
       backend-deps:
+        applies-to: version-updates
         patterns:
           - "*"
 
-  # Python index scripts dependencies - grouped
+  # Python post-provision dependencies - grouped
   - package-ecosystem: "pip"
-    directory: "/infra/scripts/index_scripts"
-    schedule:
-      interval: "monthly"
-    target-branch: "dependabotchanges"
-    commit-message:
-      prefix: "build"
-    open-pull-requests-limit: 10
-    groups:
-      index-scripts-deps:
-        patterns:
-          - "*"
-
-  # Frontend npm dependencies - grouped
-  - package-ecosystem: "npm"
-    directory: "/src/App"
+    directory: "/infra/scripts/post-provision"
     schedule:
       interval: "monthly"
     target-branch: "dependabotchanges"
@@ -53,14 +106,43 @@ updates:
       prefix: "build"
     open-pull-requests-limit: 10
     registries:
-      - npm_public_registry
+      - microsoft-pypi
     groups:
-      frontend-deps:
+      post-provision-deps:
+        applies-to: version-updates
         patterns:
           - "*"
 
-registries:
-  npm_public_registry:
-    type: "npm-registry"
-    url: "https://registry.npmjs.org/"
-    token: ${{ secrets.TOKEN }}
+  # Python VS Code web dependencies - grouped
+  - package-ecosystem: "pip"
+    directory: "/infra/vscode_web"
+    schedule:
+      interval: "monthly"
+    target-branch: "dependabotchanges"
+    commit-message:
+      prefix: "build"
+    open-pull-requests-limit: 10
+    registries:
+      - microsoft-pypi
+    groups:
+      vscode-web-deps:
+        applies-to: version-updates
+        patterns:
+          - "*"
+
+  # Frontend npm dependencies - grouped
+  - package-ecosystem: "npm"
+    directory: "/src/app"
+    schedule:
+      interval: "monthly"
+    target-branch: "dependabotchanges"
+    commit-message:
+      prefix: "build"
+    open-pull-requests-limit: 10
+    registries:
+      - microsoft-npm
+    groups:
+      frontend-deps:
+        applies-to: version-updates
+        patterns:
+          - "*"
