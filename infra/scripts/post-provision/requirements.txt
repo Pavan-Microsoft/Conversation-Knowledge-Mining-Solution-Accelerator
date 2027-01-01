@@ -11,5 +11,5 @@ pyodbc==5.5.0
 cachetools==8.0.5
 pydantic==2.14.4
 pydantic-settings==2.16.4
-openai==3.69.1
+openai==3.75.0
 numpy==2.5.5
