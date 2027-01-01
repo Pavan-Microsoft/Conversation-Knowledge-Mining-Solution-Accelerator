@@ -1,14 +1,14 @@
 --index-url https://packagefeedproxy.microsoft.io/pypi/simple/
 
-fastapi==0.168.0
-uvicorn[standard]==0.56.0
-python-multipart==0.0.34
+fastapi==0.168.4
+uvicorn[standard]==0.58.0
+python-multipart==0.0.37
 pydantic==2.14.4
 pydantic-settings==2.16.4
 PyJWT[crypto]==2.15.1
 PyYAML==6.0.5
 httpx==0.29.0
-openai==3.69.1
+openai==3.75.0
 azure-ai-projects==2.12.1
 azure-ai-agents==1.2.0b6
 agent-framework-core==1.29.0
@@ -22,6 +22,6 @@ azure-storage-blob==12.31.1
 azure-storage-queue==12.18.2
 azure-cosmos==4.17.2
 pyodbc==5.5.0
-pymupdf==2.2
+pymupdf==2.3
 python-docx==1.2.0
 openpyxl==3.1.5
